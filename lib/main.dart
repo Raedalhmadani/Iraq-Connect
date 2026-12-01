@@ -32,8 +32,6 @@ class IraqConnectApp extends StatelessWidget {
   }
 }
 
-// HOME SCREEN
-
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -48,17 +46,17 @@ class _HomeScreenState extends State<HomeScreen> {
     {
       'name': 'حساب فرد',
       'description': 'للطلب والاستفادة من الخدمات',
-      'icon': Icons.person
+      'icon': Icons.person,
     },
     {
       'name': 'حساب شركة',
       'description': 'لإدارة الأعمال والطلبات',
-      'icon': Icons.business
+      'icon': Icons.business,
     },
     {
       'name': 'حساب سائق',
       'description': 'لاستلام طلبات التوصيل',
-      'icon': Icons.local_shipping
+      'icon': Icons.local_shipping,
     },
   ];
 
@@ -70,11 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
         body: Container(
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xFF103B2B),
-                bg,
-                Color(0xFF03110D),
-              ],
+              colors: [Color(0xFF103B2B), bg, Color(0xFF03110D)],
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
             ),
@@ -85,11 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
               children: [
                 const Row(
                   children: [
-                    Icon(
-                      Icons.hub,
-                      color: lightGreen,
-                      size: 42,
-                    ),
+                    Icon(Icons.hub, color: lightGreen, size: 42),
                     SizedBox(width: 12),
                     Text(
                       'IRAQ CONNECT',
@@ -97,7 +87,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       style: TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
                       ),
                     ),
                   ],
@@ -115,17 +104,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: TextStyle(
                     fontSize: 27,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
                   ),
                 ),
                 const SizedBox(height: 12),
                 const Text(
                   'منصة تربط الأفراد والشركات وسائقي التوصيل',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    color: Color(0xFFB4D7C7),
-                  ),
+                  style: TextStyle(color: Color(0xFFB4D7C7)),
                 ),
                 const SizedBox(height: 40),
                 const Text(
@@ -136,7 +121,6 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 18),
-
                 ...accounts.map((account) {
                   final name = account['name'] as String;
                   final isSelected = selected == name;
@@ -146,23 +130,14 @@ class _HomeScreenState extends State<HomeScreen> {
                         ? const Color(0xFF17583D)
                         : cardColor,
                     child: ListTile(
-                      onTap: () {
-                        setState(() => selected = name);
-                      },
+                      onTap: () => setState(() => selected = name),
                       leading: Icon(
                         account['icon'] as IconData,
                         color: lightGreen,
                         size: 30,
                       ),
-                      title: Text(
-                        name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      subtitle: Text(
-                        account['description'] as String,
-                      ),
+                      title: Text(name),
+                      subtitle: Text(account['description'] as String),
                       trailing: Icon(
                         isSelected
                             ? Icons.check_circle
@@ -172,9 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   );
                 }),
-
                 const SizedBox(height: 22),
-
                 SizedBox(
                   height: 55,
                   child: FilledButton(
@@ -190,19 +163,16 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                             );
                           },
-                    child: const Text(
-                      'متابعة',
-                      style: TextStyle(fontSize: 18),
-                    ),
+                    child: const Text('متابعة'),
                   ),
                 ),
-
                 const SizedBox(height: 25),
-                const Text(
-                  'Iraq Connect • العراق',
-                  textDirection: TextDirection.ltr,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: lightGreen),
+                const Center(
+                  child: Text(
+                    'Iraq Connect • العراق',
+                    textDirection: TextDirection.ltr,
+                    style: TextStyle(color: lightGreen),
+                  ),
                 ),
               ],
             ),
@@ -212,8 +182,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-// REGISTRATION SCREEN
 
 class RegistrationScreen extends StatefulWidget {
   final String accountType;
@@ -228,21 +196,11 @@ class RegistrationScreen extends StatefulWidget {
       _RegistrationScreenState();
 }
 
-class _RegistrationScreenState
-    extends State<RegistrationScreen> {
+class _RegistrationScreenState extends State<RegistrationScreen> {
   final formKey = GlobalKey<FormState>();
-
   final Map<String, TextEditingController> controllers = {};
 
   bool obscurePassword = true;
-
-  @override
-  void dispose() {
-    for (final controller in controllers.values) {
-      controller.dispose();
-    }
-    super.dispose();
-  }
 
   List<String> get fields {
     if (widget.accountType == 'حساب شركة') {
@@ -277,6 +235,14 @@ class _RegistrationScreenState
     ];
   }
 
+  @override
+  void dispose() {
+    for (final controller in controllers.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
   Widget buildField(String field) {
     final isPassword = field == 'كلمة المرور';
     final isPhone = field == 'رقم الهاتف';
@@ -288,7 +254,7 @@ class _RegistrationScreenState
     );
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 17),
+      padding: const EdgeInsets.only(bottom: 16),
       child: TextFormField(
         controller: controller,
         obscureText: isPassword && obscurePassword,
@@ -300,6 +266,8 @@ class _RegistrationScreenState
         textDirection: TextDirection.rtl,
         decoration: InputDecoration(
           labelText: field,
+          filled: true,
+          fillColor: cardColor,
           prefixIcon: Icon(
             isPassword
                 ? Icons.lock_outline
@@ -324,43 +292,43 @@ class _RegistrationScreenState
                   },
                 )
               : null,
-          filled: true,
-          fillColor: cardColor,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(
-              color: Colors.white24,
-            ),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(14),
-            borderSide: const BorderSide(
-              color: lightGreen,
-            ),
           ),
         ),
         validator: (value) {
           if (value == null || value.trim().isEmpty) {
             return 'يرجى إدخال $field';
           }
-
           if (isPassword && value.length < 8) {
             return 'كلمة المرور يجب أن تكون 8 أحرف على الأقل';
           }
-
           if (isEmail && !value.contains('@')) {
-            return 'يرجى إدخال بريد إلكتروني صحيح';
+            return 'البريد الإلكتروني غير صحيح';
           }
-
           if (isPhone && value.trim().length < 8) {
-            return 'يرجى إدخال رقم هاتف صحيح';
+            return 'رقم الهاتف غير صحيح';
           }
-
           return null;
         },
+      ),
+    );
+  }
+
+  void createAccount() {
+    if (!formKey.currentState!.validate()) return;
+
+    final name = controllers['الاسم الكامل']?.text.trim() ??
+        controllers['اسم الشركة']?.text.trim() ??
+        'مستخدم العراق كونكت';
+
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => DashboardScreen(
+          accountType: widget.accountType,
+          userName: name,
+        ),
       ),
     );
   }
@@ -370,9 +338,119 @@ class _RegistrationScreenState
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
+        appBar: AppBar(title: const Text('إنشاء حساب جديد')),
+        body: ListView(
+          padding: const EdgeInsets.all(24),
+          children: [
+            const Icon(
+              Icons.person_add_alt_1,
+              size: 65,
+              color: lightGreen,
+            ),
+            const SizedBox(height: 20),
+            Text(
+              widget.accountType,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+                color: lightGreen,
+              ),
+            ),
+            const SizedBox(height: 25),
+            Form(
+              key: formKey,
+              child: Column(
+                children: [
+                  ...fields.map(buildField),
+                  const SizedBox(height: 15),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: FilledButton(
+                      onPressed: createAccount,
+                      child: const Text(
+                        'إنشاء الحساب',
+                        style: TextStyle(fontSize: 18),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class DashboardScreen extends StatelessWidget {
+  final String accountType;
+  final String userName;
+
+  const DashboardScreen({
+    super.key,
+    required this.accountType,
+    required this.userName,
+  });
+
+  IconData get accountIcon {
+    if (accountType == 'حساب شركة') return Icons.business;
+    if (accountType == 'حساب سائق') return Icons.local_shipping;
+    return Icons.person;
+  }
+
+  List<Map<String, dynamic>> get services {
+    if (accountType == 'حساب شركة') {
+      return [
+        {'title': 'إدارة الطلبات', 'icon': Icons.assignment},
+        {'title': 'إدارة الموظفين', 'icon': Icons.groups},
+        {'title': 'معلومات الشركة', 'icon': Icons.business},
+        {'title': 'التقارير والإحصائيات', 'icon': Icons.analytics},
+      ];
+    }
+
+    if (accountType == 'حساب سائق') {
+      return [
+        {'title': 'الطلبات المتاحة', 'icon': Icons.local_shipping},
+        {'title': 'الطلبات الحالية', 'icon': Icons.route},
+        {'title': 'سجل التوصيل', 'icon': Icons.history},
+        {'title': 'حساب الأرباح', 'icon': Icons.account_balance_wallet},
+      ];
+    }
+
+    return [
+      {'title': 'طلب خدمة', 'icon': Icons.add_location_alt},
+      {'title': 'خدمات التوصيل', 'icon': Icons.local_shipping},
+      {'title': 'الشركات', 'icon': Icons.business},
+      {'title': 'طلباتي', 'icon': Icons.receipt_long},
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
         appBar: AppBar(
-          title: const Text('إنشاء حساب جديد'),
-          backgroundColor: const Color(0xFF103B2B),
+          automaticallyImplyLeading: false,
+          title: const Text('IRAQ CONNECT'),
+          actions: [
+            IconButton(
+              tooltip: 'تسجيل الخروج',
+              icon: const Icon(Icons.logout),
+              onPressed: () {
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => const HomeScreen(),
+                  ),
+                  (route) => false,
+                );
+              },
+            ),
+          ],
         ),
         body: Container(
           decoration: const BoxDecoration(
@@ -382,68 +460,102 @@ class _RegistrationScreenState
               end: Alignment.bottomCenter,
             ),
           ),
-          child: SafeArea(
-            child: ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                const Icon(
-                  Icons.person_add_alt_1,
-                  size: 65,
+          child: ListView(
+            padding: const EdgeInsets.all(22),
+            children: [
+              const SizedBox(height: 20),
+              CircleAvatar(
+                radius: 45,
+                backgroundColor: cardColor,
+                child: Icon(
+                  accountIcon,
                   color: lightGreen,
+                  size: 48,
                 ),
-                const SizedBox(height: 20),
-                Text(
-                  widget.accountType,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                    color: lightGreen,
-                  ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                'مرحباً بك $userName',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 23,
+                  fontWeight: FontWeight.bold,
                 ),
-                const SizedBox(height: 12),
-                const Text(
-                  'أدخل بياناتك لإنشاء حساب في العراق كونكت',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.white70),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                accountType,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  color: lightGreen,
+                  fontSize: 18,
                 ),
-                const SizedBox(height: 30),
-
-                Form(
-                  key: formKey,
-                  child: Column(
-                    children: [
-                      ...fields.map(buildField),
-
-                      const SizedBox(height: 15),
-
-                      SizedBox(
-                        width: double.infinity,
-                        height: 55,
-                        child: FilledButton(
-                          onPressed: () {
-                            if (formKey.currentState!.validate()) {
-                              ScaffoldMessenger.of(context)
-                                  .showSnackBar(
-                                const SnackBar(
-                                  content: Text(
-                                    'تم التحقق من البيانات بنجاح',
-                                  ),
-                                ),
-                              );
-                            }
-                          },
-                          child: const Text(
-                            'إنشاء الحساب',
-                            style: TextStyle(fontSize: 18),
+              ),
+              const SizedBox(height: 35),
+              const Text(
+                'لوحة التحكم الرئيسية',
+                style: TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 20),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: services.length,
+                gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 14,
+                  mainAxisSpacing: 14,
+                  childAspectRatio: 1.1,
+                ),
+                itemBuilder: (context, index) {
+                  final service = services[index];
+                  return Card(
+                    color: cardColor,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              '${service['title']} - ستتوفر في المرحلة القادمة',
+                            ),
                           ),
-                        ),
+                        );
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Icon(
+                            service['icon'] as IconData,
+                            size: 42,
+                            color: lightGreen,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            service['title'] as String,
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: 30),
+              const Center(
+                child: Text(
+                  'Iraq Connect • جميع محافظات العراق',
+                  style: TextStyle(color: lightGreen),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
